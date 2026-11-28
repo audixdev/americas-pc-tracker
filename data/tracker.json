@@ -6,12 +6,12 @@
     "repo": "audixdev/americas-pc-tracker",
     "description": "Live standings of the unofficial projects trying to run the Xbox build of GTA VI on a PC: how far each has got, what changed, and a best guess at when it becomes playable."
   },
-  "checked_at": "2026-11-27T20:12:00Z",
+  "checked_at": "2026-11-28T19:02:00Z",
   "end_of_life": {
     "title": "End of life",
-    "text": "This tracker has reached end of life, for now. It is no longer updated. Everything below, including the standings and the forecast, is frozen as of the last check on 27 November 2026 and will go out of date. It may return later."
+    "text": "This tracker has reached end of life, for now. It is no longer updated. Everything below, including the standings and the forecast, is frozen as of the last check on 28 November 2026 and will go out of date. It may return later."
   },
-  "headline_note": "No project is confirmed playable yet. Vice-Tay's README reports a median of 21.1 frames a second over a 30-minute session by hand on an RTX 4090, but one session, self-reported, and it does not say how the session ended. playablegames-peppa reports 23.5 over 12 minutes standing in a house and, separately, a 55-minute session without a crash on an RTX 5080. AnyXboxX reports a median of about 24 over a 14-minute session on an RTX 4070 SUPER. KLBF Lab reports 60-minute scripted runs without a crash at 16.9 fps on its released build and 21.8 on an unreleased one. Playable needs 20 for 30 minutes without a crash.",
+  "headline_note": "No project is confirmed playable yet. Vice-Tay's README reports a median of 21.1 frames a second over a 30-minute session by hand on an RTX 4090, but one session, self-reported, and it does not say how it ended. playablegames-peppa reports 23.5 over 12 minutes standing in a house and, separately, a 55-minute session without a crash on an RTX 5080. AnyXboxX reports a median of about 24 over a 14-minute session on an RTX 4070 SUPER, and Vilocity 25 to 29 over twelve-minute unattended runs on an RTX 5080. Playable needs 20 for 30 minutes without a crash.",
   "stages": [
     {
       "name": "Loads",
@@ -78,9 +78,9 @@
       "furthest": "The prologue through the boat section to an island, 30 minutes in the world by hand at a median of 21.1 fps (self-reported)",
       "stage": 6,
       "state": "active",
-      "status": "Its README (27 Nov) still reports the 30-minute session played by hand on the Series S profile, from the prison through cutscenes and the boat section to an island, with the HUD, minimap and pause menu working. The median was 21.1 fps (1% low 17.0) on one RTX 4090, with a median frame time of 47.3 ms. It does not say how the session ended, and it is one session, so this page keeps the project at stage 6 even though speed and length reach the bar's numbers. It adds a 6-minute test on an experimental build with 2x frame generation: 22.4 rendered and 44.9 presented fps. The README lists faults: colour banding, flat-colour surfaces, blocky clouds and reflections, and ray-traced light only with a switch. Memory peaked at 24.1 GB in the playtest, and the README says the 30 fps target is not met. It also reports that an RX 6700 XT on Windows 11 LTSC can reset the device while loading the world.",
-      "source": "project README (27 Nov) and commits to 6594538; one RTX 4090 and Ryzen 9 9950X3D, self-reported",
-      "changed_at": "2026-11-27T06:54:00Z",
+      "status": "Its README (27 Nov) still reports the 30-minute session played by hand on the Series S profile, from the prison through cutscenes and the boat section to an island, with the HUD, minimap and pause menu working. The median was 21.1 fps (1% low 17.0) on one RTX 4090, with a median frame time of 47.3 ms, of which 33.7 ms is CPU-side submission preparation. It does not say how the session ended, and it is one session, so this page keeps the project at stage 6 even though speed and length reach the bar's numbers. New in the README: a 4K boat-route test of about 39 seconds with DLSS and 2x frame generation, where an experimental build rendered 26.7 fps against 16.1 for the reference build; the 4K option is under review in a pull request, so this page does not use it for the lanes. It also reports a 6-minute test with 2x frame generation (22.4 rendered, 44.9 presented fps). The README lists faults: colour banding, flat-colour surfaces, blocky clouds and reflections, and ray-traced light only with a switch. Its header says development is paused until Monday 30 November because the maintainer's AI usage limit is used up.",
+      "source": "project README (27 Nov, with the development-pause notice) and commits to fe7c6e5; one RTX 4090 and Ryzen 9 9950X3D, self-reported",
+      "changed_at": "2026-11-28T19:02:00Z",
       "tested_on": "Windows 11 · NVIDIA RTX 4090",
       "lanes": {
         "picture": {
@@ -96,6 +96,33 @@
           "note": "30 minutes in the world by hand; the README does not say how the session ended"
         }
       }
+    },
+    {
+      "id": "vilocity",
+      "name": "Vilocity",
+      "repo": "voidopcode/vilocity",
+      "tagline": "Windows layer for Xbox Series games, with a separate native engine for GTA VI; created 25 Nov",
+      "furthest": "The open world at 25 to 29 fps over twelve-minute unattended runs (self-reported)",
+      "stage": 6,
+      "state": "active",
+      "status": "Its README says the saved game loads into the open world and plays, and calls the build not playable yet. It reports medians over twelve minutes each on a Ryzen 9 9950X3D and RTX 5080 as a Series S: 33 fps through the opening, 28 to 29 fps at 5,000 draws a frame and 25 fps at 9,000 in the open world, and says it is not 30 where the world is dense. It reports twelve minutes of the opening and twelve in the open world, unattended, with no device loss, error or driver timeout on 27 Nov, and says longer play is not measured. It says shade, faces, skin, water and sky look as they should, with textures of newly visible things appearing late, and 26 console programs without a form for 32-lane cards have their draws dropped. Missions from start to finish are marked not yet.",
+      "source": "project README (GTA VI progress table, 27 and 28 Nov) and commits to 66d5322; one RTX 5080, self-reported; the runs were unattended, not hand-played; new to this page",
+      "tested_on": "Windows · NVIDIA RTX 5080",
+      "lanes": {
+        "picture": {
+          "step": 3,
+          "note": "shade, faces, skin, water and sky described as right; late textures and dropped draws"
+        },
+        "speed": {
+          "fps": 27,
+          "note": "25 to 29 fps in the open world at 5,000 to 9,000 draws a frame; 33 through the opening"
+        },
+        "stability": {
+          "minutes": 12,
+          "note": "twelve minutes in the open world, unattended, no loss; longer play not measured"
+        }
+      },
+      "changed_at": "2026-11-28T19:02:00Z"
     },
     {
       "id": "anyxboxx",
@@ -129,25 +156,25 @@
       "name": "KLBF Lab",
       "repo": "PastiiJay/klbf-lab",
       "tagline": "VIctory and victory-fork build with its own fixes, tested first on an AMD card; repository opened 25 Nov",
-      "furthest": "Free roam after the first mission; 60-minute scripted runs without a crash at 16.9 fps on the released AMD build, 21.8 fps on an unreleased one (self-reported)",
+      "furthest": "Free roam after the first mission; 16.0 fps on the current release in a 5-minute bench, and 77 minutes by hand without a crash on an earlier test build (self-reported)",
       "stage": 6,
       "state": "active",
-      "status": "Its README (27 Nov) now leads with an AMD line on one RX 9070 XT, Ryzen 7 9800X3D and 32 GB. The released beta v12 (branch beta-amd, also the stable branch) is certified on its own bench: 16.4 fps average over 5 minutes on Series X, 18.5 with Series S and FSR 4, and 16.9 fps average over a 60-minute scripted run without a crash. An in-development, unreleased build is reported at 21.8 and 21.1 fps average over two 60-minute scripted runs with no crash, both ended by the testers. All of these used scripted input, not play by hand, and picture fixes for the unreleased build are still in progress, so this page does not count them as a player-controlled session and keeps stage 6. Known faults: some vehicles partly green, see-through trees, flashing tree shadows and dark patches on far ground. A 5-minute test of the unreleased build with 2x frame generation shows 30.2 fps presented, but its rendered frames run at about 16 fps, so this page does not count it as speed. The earlier hand-played results stay in the README: Lab 61 at 14.0 fps average over a session shown at 37 minutes so far, and 77 minutes without a crash on Lab 39, ended by the testers.",
-      "source": "project README (27 Nov: stable v12 and in-development tables, Lab 61 and Lab 39 sections) and its latest commits; one RX 9070 XT, self-reported; the 21.8 fps build is unreleased and the 60-minute runs used scripted input",
-      "changed_at": "2026-11-27T20:12:00Z",
+      "status": "Its README (28 Nov) now leads with a stable release, v26.11.6, for AMD and NVIDIA cards; its NVIDIA DLSS path has never run on an RTX card. The latest run it shows, on one RX 9070 XT, Ryzen 7 9800X3D and 32 GB, is a hands-off 5-minute bench with the console profile and FSR 4: 16.0 fps rendered, or 30.2 fps presented with 2x frame generation. Its results page lists a third-party run of the same bench on an RX 6950 XT at 22.5 fps average, which it calls indicative only. The 60-minute scripted runs this page recorded on 27 Nov are no longer in the README, so the lanes no longer use them. The older sections still say a hand-played session reached 77 minutes without a crash on test build Lab 39, stopped by the testers, and that Lab 61 averaged 14.0 fps over a session shown at 37 minutes. Known faults: black planes on water with FSR 4, green vehicles, speckled clothes and skin, and cars losing paint after a time skip.",
+      "source": "project README (28 Nov: stable v26.11.6, bench and older status sections) and its results page; one RX 9070 XT, self-reported; the 77-minute session is from an older build",
+      "changed_at": "2026-11-28T19:02:00Z",
       "tested_on": "Windows 11 · AMD RX 9070 XT",
       "lanes": {
         "picture": {
           "step": 3,
-          "note": "lit; water and car glass not drawn, mirrors black"
+          "note": "lit; green vehicles, speckled clothes, black planes on water with FSR 4"
         },
         "speed": {
-          "fps": 16.9,
-          "note": "16.9 average over a 60-minute scripted run on released v12; 14.0 on Lab 61 by hand; 21.8 on an unreleased build, not used"
+          "fps": 16.0,
+          "note": "16.0 rendered in a 5-minute bench on the current release; 14.0 by hand on Lab 61; a third-party RX 6950 XT bench shows 22.5"
         },
         "stability": {
           "minutes": 77,
-          "note": "77 minutes by hand on Lab 39, ended by choice; 60-minute scripted runs on v12 and an unreleased build, no crash"
+          "note": "77 minutes by hand on Lab 39, ended by choice; the bench runs 5 to 60 minutes hands-off"
         }
       }
     },
@@ -156,25 +183,25 @@
       "name": "victory-fork",
       "repo": "fxceless/victory-fork",
       "tagline": "Fork of VIctory aimed at a correct, playable picture",
-      "furthest": "The open world and the first boat mission at 8 to 14 fps, in sessions of up to 49 minutes that end in a device loss",
+      "furthest": "The open world at about 15 fps with ray tracing on, and a 25-minute session averaging about 17 fps, on VIctory-NVIDIA's code",
       "stage": 6,
       "state": "active",
-      "status": "Its README (status of 27 Nov, 06:30 UTC) says the tester played from the opening through the prologue and past the first boat mission, at about 11 fps at the first boat mission (8.5 in heavier views) on one RTX 4070 with the Series X profile; the thread preparing submissions, not the card, is the limit. The graphics card is still lost 30 to 50 minutes into a session, with a 49-minute and a 38-minute run ending that way and a hang after 6 minutes. The cause is not known. New on 27 Nov: with the ray-tracing structure builder on, which is the default, ray-traced shadows and light show once a scene has streamed in, but the frame rate falls to about 0.2 to 3 fps; with the builder off, anything the sun does not hit is black. Open water now shows waves with no black patches.",
-      "source": "the fork's own README (status header of 27 Nov, 06:30 UTC) and its commits; one RTX 4070, self-reported",
-      "changed_at": "2026-11-27T06:54:00Z",
+      "status": "Its README (status of 28 Nov) says the fork stopped its own line of work on 27 Nov and now carries the code of VIctory-NVIDIA at commit 959dcaf, plus water fixes, with ray tracing on by default. On one RTX 4070 at 1080p inside, upscaled to 1440p, it puts a pier by the sea at about 15 fps, and says the sun's shadows, sky light and distance match a console playthrough of the same place, with the sea teal and see-through in the shallows. It reports that VIctory-NVIDIA averaged about 17 fps in a 25-minute session in the open world on that PC, in scenes that differ from its own earlier run, and does not say how the session ended. The README warns that the first start after an update translates shaders again and that the driver rebuilds several hundred pipelines at every start. The device losses and ray-tracing slowdowns of the fork's earlier code, as recorded here before, are not claimed for this code. The VIctory-NVIDIA section lower in the README, with figures from an RTX 5070, belongs to that project and is not used here.",
+      "source": "the fork's own README (status of 28 Nov) and commit 368967f; one RTX 4070, self-reported; the 17 fps session is from VIctory-NVIDIA's code on that PC",
+      "changed_at": "2026-11-28T19:02:00Z",
       "tested_on": "Windows 11 · NVIDIA RTX 4070",
       "lanes": {
         "picture": {
-          "step": 2,
-          "note": "sunlit, out of the sun black at the usual speed; ray-traced shade shows only with the builder on, at 0.2 to 3 fps"
+          "step": 3,
+          "note": "ray tracing on: sun shadows and sky light described as matching a console shot; faults not listed for this build"
         },
         "speed": {
-          "fps": 11,
-          "note": "about 11 fps at the first boat mission, 8.5 in heavier views (builder off)"
+          "fps": 16,
+          "note": "about 15 on a pier at 1440p output; about 17 averaged over a 25-minute session"
         },
         "stability": {
-          "minutes": 49,
-          "note": "49 minutes, ended by a device loss"
+          "minutes": 25,
+          "note": "25-minute session; the README does not say how it ended"
         }
       }
     },
@@ -227,6 +254,30 @@
       }
     },
     {
+      "id": "victory-hydra",
+      "name": "VIctory-Hydra",
+      "repo": "ToLIManl/VIctory-Hydra",
+      "tagline": "Unified branch of the VIctory forks, benchmarked on one RTX 3060; created 27 Nov",
+      "furthest": "The open world at a median of 21.7 fps at 1080p with lowered detail, session length not given (self-reported)",
+      "stage": 6,
+      "state": "active",
+      "status": "Its README calls the port early and experimental and not ready for full playthroughs. On one RTX 3060 12 GB and Ryzen 5 5600X at 1080p with a 0.667 render scale and frame generation off, it reports a median of 21.67 fps (mean 21.54, 99th percentile frame 59.3 ms) for its latest preset, up from 17.41 in the stage before. The gain came partly from lowering level-of-detail and culling distances, which cut world draws by about a third. It gives no session length. It says the prologue is cleared and the open world with its HUD is active, as a self-assessment using another tracker's scoring, which this page does not use. It builds on cool_fox and credits fxceless, Vice-Tay and other forks.",
+      "source": "project README and commit 85e7e07 (28 Nov); one RTX 3060, self-reported; the scoring is its own; new to this page",
+      "tested_on": "Windows 11 · NVIDIA RTX 3060",
+      "lanes": {
+        "picture": {
+          "step": 2,
+          "note": "ambient stand-in light; lowered level-of-detail and culling distances; faults not listed"
+        },
+        "speed": {
+          "fps": 21.7,
+          "note": "median 21.67 at 1080p with a 0.667 render scale and lowered detail"
+        },
+        "stability": null
+      },
+      "changed_at": "2026-11-28T19:02:00Z"
+    },
+    {
       "id": "darkworldhm-build",
       "name": "darkworldhm's stream build",
       "repo": null,
@@ -246,6 +297,54 @@
         "speed": {
           "fps": 13.5,
           "note": "12 to 15 fps, swinging 5 to 24 (reported)"
+        },
+        "stability": null
+      }
+    },
+    {
+      "id": "scarlettport",
+      "name": "ScarlettPort",
+      "repo": "ZigZagBoi1/ScarlettPort",
+      "tagline": "Packages VIctory and XCL with its own fixes and launcher; started 24 Nov",
+      "furthest": "Control in the opening area with a fuller lit picture, at about 12 to 14 fps",
+      "stage": 6,
+      "state": "active",
+      "status": "Its README (28 Nov, versions to 0.5.7, progress 90%) says the game reaches player control in the opening area with a full lit picture without ray tracing, with haze indoors as a known issue. Its notes for 0.5.6 say that skipping the ray-tracing preparation work, which is off anyway, raised three in-session tests on an RTX 3060 from 7.4 to 8.1 fps to 12.2 to 13.6 fps with the same picture; its remaining-work line still gives 7 to 8 fps from v0.5.2. It says no long run has been recorded, so stability is unmeasured, and that NVIDIA cards are still slow at 3 to 6 fps in its older notes. Its community list, which the README says is not its own measurements, includes 22.0 fps median on an RX 9060 XT (0.5.2) and an RTX 3070 session of 1 h 20 min without a crash at 8.5 fps. This page treats those as second-hand and does not use them for the lanes.",
+      "source": "project README (28 Nov, notes for 0.5.6 and 0.5.7) and merged pull requests to #474; one RTX 3060 for its own figure; community figures are quoted by the README, second-hand; this page has not checked its prebuilt launcher",
+      "changed_at": "2026-11-28T19:02:00Z",
+      "tested_on": "Windows 10 · NVIDIA RTX 3060",
+      "lanes": {
+        "picture": {
+          "step": 3,
+          "note": "lit rooms and sky light without ray tracing; haze indoors"
+        },
+        "speed": {
+          "fps": 12.9,
+          "note": "12.2 to 13.6 fps in three tests on an RTX 3060 (0.5.6); community reports of 9 to 22 fps are second-hand"
+        },
+        "stability": null
+      }
+    },
+    {
+      "id": "leonida",
+      "name": "Leonida",
+      "repo": "ubiquitarianism/leonida",
+      "tagline": "The first large recompilation effort. Its repository is gone; Leonida Continued carries on the code with its full history",
+      "furthest": "The open world with player control at 12 to 13 fps on its Direct3D 12 runtime (maintainer's RTX 4060 Ti)",
+      "stage": 6,
+      "state": "gone",
+      "status": "The original repository, NotRexed's ItsNotRexed/Leonida, still returns 404 (checked 28 Nov), and according to press reports its lead stepped away. Leonida Continued carries on the same code with its full commit history. Its README (28 Nov) says its separate Direct3D 12 runtime, built from VIctory, loads a save into the open world on Windows, where the character walks and drives with a pad or keyboard and the HUD, map and pause menu work. The maintainer measured 12 to 13 fps standing at the save point on 27 Nov (three runs of about three minutes, RTX 4060 Ti 16 GB, Ryzen 5 7600X, Series X profile at 1440p), and about 10 fps on main. The README lists faults: a stair-stepped screen area with no indirect light, ray-traced light stood in for with every ray a miss, and water left dark. It says session length and story progress are not measured. Its other, recompiled runtime reaches the landing prompt and the end of the story load, with no world frame verified.",
+      "source": "Leonida Continued's README (28 Nov, project status and the maintainer's 27 Nov measurements); the original repository returns 404 (checked 28 Nov); the lead's departure is from press reports; one RTX 4060 Ti, self-reported",
+      "tested_on": "Windows 11 · NVIDIA RTX 4060 Ti",
+      "changed_at": "2026-11-28T19:02:00Z",
+      "lanes": {
+        "picture": {
+          "step": 2,
+          "note": "lit where light falls; ray-traced light stood in for, water dark, one screen area without indirect light"
+        },
+        "speed": {
+          "fps": 12.5,
+          "note": "12 to 13 fps at the save point; about 10 on main"
         },
         "stability": null
       }
@@ -275,52 +374,31 @@
       }
     },
     {
-      "id": "victory-perf",
-      "name": "victory-perf",
-      "repo": "vitutu1/victory-perf",
-      "tagline": "Performance fork of victory-fork with lighting stand-ins from ScarlettPort; created 25 Nov",
-      "furthest": "Prologue interiors at 9 to 14 fps and heavy scenes at 4.5 to 6.5, with stand-in lighting (self-reported)",
+      "id": "halfwave",
+      "name": "Halfwave",
+      "repo": "halfwave50/VIctory-macOS-halfwave50",
+      "tagline": "VIctory for Apple Silicon Macs through Wine and D3DMetal, with its own Mac fixes; created 26 Nov",
+      "furthest": "The world with player control on a Mac at 2.9 to 3.4 fps in the prison cell, 2.0 fps driving a boat",
       "stage": 6,
       "state": "active",
-      "status": "The repository is back after the last check found it returning 404, and no source read here says why it vanished. Its README reports, on one RTX 4070 SUPER and Ryzen 7 9800X3D with the Series S profile at 50% render scale, 14 fps in a prison corridor, 11 fps in a heist interior, 9 fps in a cell and 4.5 to 6.5 fps in heavy scenes of about 10,000 draws. Ambient and shadow-mask stand-ins light shadowed interiors; full ray-traced light is not done. It calls stability good in testing but gives no session length. Its latest commit is from 25 Nov.",
-      "source": "project README and commits to 3bc7937 (25 Nov), read 27 Nov; one RTX 4070 SUPER, self-reported",
-      "changed_at": "2026-11-27T06:54:00Z",
-      "tested_on": "Windows 11 · NVIDIA RTX 4070 SUPER",
+      "status": "Its README (28 Nov) says the game loads the world and gives player control on an M4 Pro with 48 GB, with saves and free roam, right sunlight and shadows, fill light in rooms, reflections and boat spray. It reports 2.9 to 3.4 fps in the prison cell on the Series X profile, 4.5 to 5.0 fps in the boat cutscene and 2.0 fps as the median of a 9-minute run driving the boat. About one run in three falls into a slow state, about one run in 27 ends in the game's watchdog minutes into the world, and some objects flicker black in free roam. It says playable speed is not there yet and sets 5 fps as the next goal.",
+      "source": "project README (status of 28 Nov); one M4 Pro Mac, self-reported, with tester results in the README not used; new to this page",
+      "tested_on": "macOS · Apple M4 Pro",
       "lanes": {
         "picture": {
           "step": 3,
-          "note": "shadowed interiors lit by stand-ins; ray-traced light not done"
+          "note": "sunlight, shadows and fill light right; flicker, late distant scenery, flatter night"
         },
         "speed": {
-          "fps": 9.25,
-          "note": "4.5 to 14 fps by scene; Series S at half render scale"
+          "fps": 3.15,
+          "note": "2.9 to 3.4 in the prison cell; 2.0 driving the boat"
         },
-        "stability": null
-      }
-    },
-    {
-      "id": "scarlettport",
-      "name": "ScarlettPort",
-      "repo": "ZigZagBoi1/ScarlettPort",
-      "tagline": "Packages VIctory and XCL with its own fixes and launcher; started 24 Nov",
-      "furthest": "Control in the opening area with a fuller lit picture, at about 7 to 8 fps",
-      "stage": 6,
-      "state": "active",
-      "status": "Its README (27 Nov, versions to 0.5.3, progress 90%) says the game reaches player control in the opening area with a full lit picture without ray tracing, with haze indoors as a known issue. It now puts the world at about 7 to 8 fps on an RTX 3060 12 GB and Ryzen 5 5600X with a warm cache (v0.5.2, Series S profile), up from 3.4 in v0.5.0, with the world reached in 178 s. It says no long run has been recorded, so stability is unmeasured, and that NVIDIA cards are still slow at 3 to 6 fps. Its community list, which the README says is not its own measurements, includes 22.0 fps median on an RX 9060 XT (0.5.2) and an RTX 3070 session of 1 h 20 min without a crash at 8.5 fps. This page treats those as second-hand and does not use them for the lanes.",
-      "source": "project README (27 Nov) and merged pull requests to #141; one RTX 3060 for its own figure; community figures are quoted by the README, second-hand; this page has not checked its prebuilt launcher",
-      "changed_at": "2026-11-27T13:20:00Z",
-      "tested_on": "Windows 10 · NVIDIA RTX 3060",
-      "lanes": {
-        "picture": {
-          "step": 3,
-          "note": "lit rooms and sky light without ray tracing; haze indoors"
-        },
-        "speed": {
-          "fps": 7.5,
-          "note": "7 to 8 fps in the world on an RTX 3060 (v0.5.2); community reports of 9 to 22 fps are second-hand"
-        },
-        "stability": null
-      }
+        "stability": {
+          "minutes": 9,
+          "note": "a 9-minute play run driving the boat; about 1 run in 27 ends in the game's watchdog"
+        }
+      },
+      "changed_at": "2026-11-28T19:02:00Z"
     },
     {
       "id": "rorodev6-victory",
@@ -351,9 +429,9 @@
       "furthest": "Its 3D world at about 5 fps, on an unmerged integration branch (picture incomplete)",
       "stage": 6,
       "state": "active",
-      "status": "The README says the game starts in about 4 seconds and holds 30 fps in its menus. With an NVIDIA integration branch, a draft pull request that is not meant to be merged, it goes on into its 3D world at about 5 fps on an RTX 5090. The README says the world's picture is incomplete, some mesh pipelines are refused and it does not keep running there for long. It rates the game at about 60% of the way to playable, an estimate. All 26,698 of the game's GPU programs translate.",
-      "source": "project README (25 Nov) and draft PR #2057, not merged; it calls the game \"a newer retail game\"",
-      "changed_at": "2026-11-25T18:31:00Z",
+      "status": "The README (28 Nov) says the game starts in about 4 seconds and holds 30 fps in its menus. With an NVIDIA integration branch, a draft pull request that is not meant to be merged, it goes on into its 3D world at about 5 fps on an RTX 5090, and 14 fps on average over a whole 5-minute run with its menus and loading included. The README says the world's picture is incomplete, some mesh pipelines are refused and it does not keep running there for long. It rates the game at about 60% of the way to playable, an estimate. All 26,698 of the game's GPU programs translate.",
+      "source": "project README (28 Nov) and draft PR #2057, not merged; it calls the game \"a newer retail game\"",
+      "changed_at": "2026-11-28T19:02:00Z",
       "tested_on": "Windows · NVIDIA RTX 5090",
       "lanes": {
         "picture": null,
@@ -438,6 +516,33 @@
       "tied_with_previous": true
     },
     {
+      "id": "native-victory-macos",
+      "name": "Native VIctory for macOS",
+      "repo": "LakshanSivakumar/Native-Victory-macOS",
+      "tagline": "Native Apple Silicon port of VIctory, with game code in its own process and GPU work sent straight to Metal; created 26 Nov",
+      "furthest": "The prologue's world on a Mac, dark, at about 1 fps; public development has moved to a private repository",
+      "stage": 6,
+      "state": "halted",
+      "status": "Its README (28 Nov) says the boot movie, start screen and setup screens run on Metal at about 30 fps, and that the game runs into the prologue's world with the dialogue playing on its test Mac. The world now reaches the window with the game's own colour grading but is still far too dark, interiors are black and some draws are dropped, at about 1 fps in the world (its progress table says 1 to 3). One windowed run stayed in the world for over 3 minutes without a crash, which the README calls one run and not proof of stability; runs can still hang or crash. On 28 Nov the maintainer wrote that development is moving to a private repository with a small group, that the public repository stays up as it is and that new work will not land there for now. A branch that recompiles the game to arm64 reaches the intro at 30 fps and is not on main.",
+      "source": "project README (28 Nov, including the private-repository notice); a Mac with Apple Silicon, self-reported",
+      "changed_at": "2026-11-28T19:02:00Z",
+      "tested_on": "macOS · Apple M5 Pro",
+      "lanes": {
+        "picture": {
+          "step": 1,
+          "note": "world picture far too dark, interiors black"
+        },
+        "speed": {
+          "fps": 1,
+          "note": "about 1 fps in the world; the README's table says 1 to 3"
+        },
+        "stability": {
+          "minutes": 3,
+          "note": "one windowed run over 3 minutes without a crash"
+        }
+      }
+    },
+    {
       "id": "victory",
       "name": "VIctory",
       "repo": "marvisak/VIctory",
@@ -488,30 +593,6 @@
       ]
     },
     {
-      "id": "native-victory-macos",
-      "name": "Native VIctory for macOS",
-      "repo": "LakshanSivakumar/Native-Victory-macOS",
-      "tagline": "Native Apple Silicon port of VIctory, with game code in its own process and GPU work sent straight to Metal; created 26 Nov",
-      "furthest": "The prologue's world on a Mac, mostly black, at about 0.5 fps on an M5 Pro",
-      "stage": 6,
-      "state": "active",
-      "status": "Its README (27 Nov) says the boot movie, start screen and setup screens run on Metal at about 30 fps, and that the prologue crash is fixed: the game now runs into the prologue's world with the dialogue playing on its test Mac. The picture is mostly black because the compute pass that lights the surfaces is still refused, and the world runs at about 0.5 fps on an M5 Pro with 48 GB, up from 0.07. A cold shader cache can still make the first world frame take over 30 s and trip the game's watchdog, and macOS 15 can hit a Metal compiler crash on a few world pipelines. No session length is given. A branch that recompiles the game to arm64 reaches the intro at 30 fps and is not on main.",
-      "source": "project README (27 Nov); a Mac with Apple Silicon, self-reported",
-      "changed_at": "2026-11-27T06:54:00Z",
-      "tested_on": "macOS · Apple M5 Pro",
-      "lanes": {
-        "picture": {
-          "step": 1,
-          "note": "surfaces drawn but unlit, screen mostly black"
-        },
-        "speed": {
-          "fps": 0.5,
-          "note": "about 0.5 fps on an M5 Pro, up from 0.07"
-        },
-        "stability": null
-      }
-    },
-    {
       "id": "cgbj",
       "name": "CGBJ",
       "repo": null,
@@ -533,6 +614,23 @@
       }
     },
     {
+      "id": "victory-perf",
+      "name": "victory-perf",
+      "repo": "vitutu1/victory-perf",
+      "tagline": "Performance fork of victory-fork with lighting stand-ins from ScarlettPort; created 25 Nov",
+      "furthest": "Prologue interiors at 9 to 14 fps with stand-in lighting (last recorded 27 Nov)",
+      "stage": 6,
+      "state": "gone",
+      "status": "The repository returns 404 again (checked 28 Nov), after coming back once, and no source read here says why. Its README, as read on 27 Nov, reported 14 fps in a prison corridor, 11 fps in a heist interior, 9 fps in a cell and 4.5 to 6.5 fps in heavy scenes on one RTX 4070 SUPER with the Series S profile at 50% render scale, with ambient and shadow-mask stand-ins for light. That cannot be re-checked, so its lanes are left empty.",
+      "source": "repository returns 404 on 28 Nov (checked by this page); last README read 27 Nov",
+      "changed_at": "2026-11-28T19:02:00Z",
+      "lanes": {
+        "picture": null,
+        "speed": null,
+        "stability": null
+      }
+    },
+    {
       "id": "ztrx",
       "name": "ztrx",
       "repo": "Zettrox/ztrx",
@@ -547,7 +645,8 @@
         "picture": null,
         "speed": null,
         "stability": null
-      }
+      },
+      "tied_with_previous": true
     },
     {
       "id": "palmwave",
@@ -604,17 +703,22 @@
       "tied_with_previous": true
     },
     {
-      "id": "leonida",
-      "name": "Leonida",
-      "repo": "ubiquitarianism/leonida",
-      "tagline": "The first large recompilation effort. Its repository is gone; Leonida Continued carries on the code with its full history",
-      "furthest": "The landing prompt, then the story load runs to its end; no world frame yet",
-      "stage": 5,
-      "state": "gone",
-      "status": "Gone: the original repository, NotRexed's ItsNotRexed/Leonida, now returns 404, and according to press reports its lead stepped away. Leonida Continued carries on the same code with its full commit history. Its README (25 Nov) says the game boots on native Windows and on Linux through Proton, shows the launch movie, the first-run pages and the landing prompt, which respond to a pad, then runs the story load to its end and enters the world phase. No world frame has been verified on any test machine yet. All 26,503 of the game's shaders translate to SPIR-V and pass validation.",
-      "source": "Leonida Continued's README (status of 25 Nov) and its Linux and Windows test report; the original repository returns 404 (checked 25 Nov); the lead's departure is from press reports",
-      "tested_on": "Windows 11 · NVIDIA RTX 4070 Ti; Linux · NVIDIA RTX 4070",
-      "changed_at": "2026-11-25T18:44:00Z"
+      "id": "tuxbox",
+      "name": "TuxBox",
+      "repo": "brcly/TuxBox",
+      "tagline": "Runs Xbox Series games on Linux through Proton",
+      "furthest": "The opening world scene on Linux at well under one frame a second, then a GPU fault",
+      "stage": 6,
+      "state": "active",
+      "status": "Its README (28 Nov) says no retail game is playable yet. Its table now says GTA VI on Linux renders the opening world scene at well under one frame a second and then hits a GPU fault, and is untested on Windows. This page counts that as the world running at stage 6, at the very bottom, because the README gives no frame rate figure, no session length and no description of the picture. Games are tested on an RTX 4070 Ti SUPER. It is the furthest Linux-first project.",
+      "source": "project README (28 Nov, status table) and its commits of 28 Nov; its table names no game version, and its docs call the title ProjectScarlett",
+      "changed_at": "2026-11-28T19:02:00Z",
+      "lanes": {
+        "picture": null,
+        "speed": null,
+        "stability": null
+      },
+      "tied_with_previous": true
     },
     {
       "id": "openscarlett-ce",
@@ -653,18 +757,6 @@
       "changed_at": "2026-11-24T20:22:00Z"
     },
     {
-      "id": "tuxbox",
-      "name": "TuxBox",
-      "repo": "brcly/TuxBox",
-      "tagline": "Runs Xbox Series games on Linux through Proton",
-      "furthest": "The prologue cutscene on Linux, held back by memory limits",
-      "stage": 5,
-      "state": "active",
-      "status": "Its README (27 Nov) says no retail game is playable yet and lists GTA VI on Linux as reaching the prologue cutscene, currently fighting memory limitations, and untested on Windows. Games are tested on an RTX 4070 Ti SUPER. It gives no frame rate and does not claim the world, so this page keeps stage 5. It is the furthest Linux-first project.",
-      "source": "project README (27 Nov) and its recent merged pull requests",
-      "changed_at": "2026-11-27T06:54:00Z"
-    },
-    {
       "id": "gta6-boottest",
       "name": "GTA6-BootTest",
       "repo": "OnlyMoisties/GTA6-BootTest",
@@ -675,6 +767,18 @@
       "status": "Boots, streams its archives, runs the frame loop and draws its first interface screen, the start-screen prompt bar, through translated shaders. Screens after that go black again.",
       "source": "project README",
       "changed_at": "2026-11-24T18:20:00Z"
+    },
+    {
+      "id": "holy-interoperability",
+      "name": "Holy-Interoperability",
+      "repo": "mewiof/Holy-Interoperability",
+      "tagline": "Compatibility layer for Xbox Series games",
+      "furthest": "The account prompt and first-run settings screens, drawn correctly; loading then runs until the device is removed",
+      "stage": 5,
+      "state": "active",
+      "status": "Its README (progress section updated 28 Nov) says the first screens of a retail title it does not name now show as they should, with the account prompt, its text and button glyphs and a full-screen background. With a local user the title gets past the account prompt and shows its first-run settings screens, running for minutes. Frames are presented at 30 a second from 3 seconds after start, and a 5-minute run held a steady 30. Loading past that is still unfinished: the README lists a GPU fault at address 0 that removes the device in most runs past three minutes of loading, and an older status table lower down still says frames are black, which the newer section contradicts. Sound is silent and 3D scenes are not checked. The README rates the whole effort at about 52%.",
+      "source": "project README (progress section of 28 Nov; the older status table is contradicted) and commits to 9eca5bc; the README does not name the game",
+      "changed_at": "2026-11-28T19:02:00Z"
     },
     {
       "id": "openscarlett",
@@ -696,9 +800,9 @@
       "furthest": "A window shows presented frames, all black",
       "stage": 4,
       "state": "active",
-      "status": "Per its commits, the game's present call goes to a real window and draws execute without a hang. A 300-second boot presented about 33,300 frames, all pure black. A 1,200-second boot (f5596dc, 25 Nov) shows the same black frames and a repeating two-pass blit loop with no new content. Later commits (to 58a6036, 25 Nov) say the loader is never re-armed after start-up, and that adding audio imports, a DirectStorage shim and a pipeline cache left every capture black and the loading state unmoved. One of them cuts graphics pipeline creation on a warm boot from 14.7 to 3.9 s. The README still describes the older state. Commits of 26 Nov (87ca21f to f6dcbd2) say a mitigation stops the boot from dying at its third stage, but the boot then waits there for a loading job that never finishes, the movie player has no buffers and every capture is still black.",
-      "source": "commits 523d947 to f6dcbd2 (24 to 26 Nov), measured on an RTX 4090",
-      "changed_at": "2026-11-26T20:42:00Z"
+      "status": "Per its README (updated 28 Nov) and commits, the game's present call goes to the title's own window and draws execute without a hang: about 8,600 frames presented in a 90-second boot and about 33,300 in a 300-second one, all black. Its frame-content row says the presented image is writable but still reads back uniformly black. Commits of 28 Nov (to 2e7fbb8) report a scripted first-run press that reaches the title's third start-up stage and presents 3,410 frames with captures still black, and 46 of 52 start-up texture readbacks that are not black, which are texture data and not screen frames. The loader is never re-armed after start-up and the loading state does not move.",
+      "source": "project README (28 Nov) and commits 523d947 to 2e7fbb8 (24 to 28 Nov), measured on an RTX 4090",
+      "changed_at": "2026-11-28T19:02:00Z"
     },
     {
       "id": "xbox-emulator",
@@ -710,18 +814,6 @@
       "state": "active",
       "status": "A contributor reports running the game on an experimental branch for six minutes, with at least 900 frames presented at up to about 5 a second. Every frame sampled was fully black, so no screen of the game has been seen. The project's own README still lists the game as not run.",
       "source": "open PR #371 by a contributor, not merged; GTX 1070 Ti",
-      "changed_at": "2026-11-24T19:30:00Z"
-    },
-    {
-      "id": "holy-interoperability",
-      "name": "Holy-Interoperability",
-      "repo": "mewiof/Holy-Interoperability",
-      "tagline": "Compatibility layer for Xbox Series games",
-      "furthest": "One frame presented, then the game stops in its start-up code",
-      "stage": 4,
-      "state": "active",
-      "status": "A retail title it does not name loads, creates its graphics device, streams its start-up data and presents its first frame after about 30 seconds, then stops in its own start-up code. The README says nothing it draws has been seen yet.",
-      "source": "project README",
       "changed_at": "2026-11-24T19:30:00Z"
     }
   ],
@@ -739,7 +831,7 @@
     {
       "name": "VIctory-macOS",
       "repo": "pragyaangaur/VIctory-macOS",
-      "note": "Brings VIctory to Apple Silicon Macs through Wine. Its README (27 Nov) says the game reaches the world on several Macs and stays there, in one case for over 20 minutes, at 0.4 to 3.4 seconds a frame with the scene mostly black, and that nobody has reached gameplay. It is not ranked while its figures come from tester reports."
+      "note": "Brings VIctory to Apple Silicon Macs through Wine. Its README (28 Nov) collects tester reports: on several Macs the game reaches the world and the prologue cell with player control at 0.6 to 6 fps, and one M1 Pro reached a lit street and the HUD about 28 minutes in before Rosetta stopped. It is not ranked while its figures come from tester reports; halfwave50's fork of it is ranked separately."
     },
     {
       "name": "VIPort (formerly VIctory V2)",
@@ -759,12 +851,17 @@
     {
       "name": "mandy (ProjectLeonida)",
       "repo": "ProjectLeonida/mandy",
-      "note": "Another home of Leonida Continued. Its README (27 Nov) carries the same status as ubiquitarianism/leonida: boots to the landing prompt and the story load, no world frame verified, nothing playable. It is not ranked separately."
+      "note": "Another home of Leonida Continued. Its README (28 Nov) carries the same project status as ubiquitarianism/leonida, including the 12 to 13 fps world figure, so it is not ranked separately."
     },
     {
       "name": "cool_fox (DoubleGhosty)",
       "repo": "DoubleGhosty/cool_fox",
       "note": "Created 26 Nov and described as a continuation of the cool_fox runtime. Its README lists merged fixes from VIctory-7900XTX, DexNom, Belobug and others and gives no measurement of its own, so it is not ranked."
+    },
+    {
+      "name": "WelcomeToFlorida (GuoqiFish)",
+      "repo": "GuoqiFish/WelcomeToFlorida",
+      "note": "A launcher bundle of VIctory-NVIDIA and cool_fox backends, with a README in Chinese. It reports the prologue's first checkpoint and a boat section on an RTX 5060 Laptop, at about 15 to 20 fps on average with a peak near 25, from one fixed-route test that is not yet repeated. Its code is other projects' work, so it is not ranked."
     }
   ],
   "checked_idle": [
@@ -789,19 +886,19 @@
     "target": "2026-11-30T15:00:00Z",
     "definition": "At least one project shows 30 minutes or more in the game world under player control, at 20 frames a second or better on some PC, without a crash.",
     "rests_on": [
-      "The executable surfaced on 23 November. Three days later a dozen or more public projects report the game world running, KLBF Lab reports finishing the first mission and reaching free roam, and Vice-Tay reports a boat mission section played by hand. Two private builds, CGBJ and one shown on a Rumble stream, are said to be in the world too, but both rest on reports this page has not confirmed.",
+      "The executable surfaced on 23 November. By 28 November a dozen or more public projects report the game world running, KLBF Lab reports finishing the first mission and reaching free roam, Vice-Tay reports a boat mission section played by hand, and Vilocity, new to this page, reports twelve minutes in the open world. Two private builds, CGBJ and one shown on a Rumble stream, are said to be in the world too, but both rest on reports this page has not confirmed.",
       "Other games show the pace. XCL's repository opened on the evening of 20 November, and by the evening of 22 November it listed two smaller retail games, Minecraft Preview and Unicorn Overlord, as fully playable. No project has done this with a game the size of GTA VI.",
       "The picture is arriving. KLBF Lab (a fix for dark faces in shade in its newest test build) and ScarlettPort (lit rooms without ray tracing since engine 0.4.6) light shaded places with stand-ins or fixes of their own; others still show anything out of the sun as black, because no build runs the game's ray-traced lighting properly yet.",
-      "Speed is the long pole. VIctory took 0.5 to 1.8 seconds per world frame on 23 November. On 25 November AnyXboxX's maintainer measured a median of 13.8 fps in the open world after moving to a new code base (about 12.5 earlier that day, about 5 before it), in 13-minute runs; that is one machine and self-reported. On 26 November KLBF Lab reported an average of 14.0 fps (median 14.5) over a session still running at 37 minutes, Kelvaroq reports about 10 fps over a 36-minute outside session, victory-fork 8 to 14 with sessions of up to 49 minutes that ended in a device loss, and Flamingo 9 to 10 at the first boat mission. VIctory-7900XTX reports 16 to 20 fps with ray tracing off in one street scene, with no session length. Vice-Tay's README reports a median of 21.1 fps over 30 minutes played by hand on an RTX 4090 with the Series S profile, the first report here that reaches 20 fps and 30 minutes together. This page treats it with caution: it is one self-reported session, the README does not say how it ended and the picture has listed faults. On 27 November AnyXboxX, which now builds on Vice-Tay's code, reported a median of about 24 fps at 1080p over a 14-minute session on an RTX 4070 SUPER, so two separate machines now report 20 fps or more, though only Vice-Tay's session reaches 30 minutes. On 27 November KLBF Lab reported 60-minute scripted runs without a crash at 16.9 fps on its released AMD build and 21.8 fps on an unreleased one, and playablegames-peppa reported 23.5 fps over 12 minutes standing in a house plus a separate 55-minute session without a crash, all self-reported, with the speed and the long session in different runs. A private build on a stream is said to show 12 to 15, unconfirmed. Playable needs 20 for 30 minutes without a crash.",
-      "Where the time goes is now measured, and it is not mostly the graphics card. rorodev6's build spends 22 to 40 ms of a 113 to 141 ms frame on GPU work and the rest copying the game's memory to and from the card, on one thread. victory-fork finds its submit thread and the card both close to full, and cutting one alone moved the frame by 0 to 7%. Getting to 20 fps means removing most of that copying, which is deeper work than the gains of the first two days.",
-      "The playable bar does not require correct lighting, only 20 frames a second for 30 minutes. A build could skip the ray-traced passes to get there. Stability has moved: KLBF Lab reports a 77-minute session on a test build that the testers ended themselves, Kelvaroq an outside tester's 36 minutes at about 10 fps, and Vice-Tay a 30-minute session at 21.1 fps. Three projects now report numbers on or near both parts of the bar, though none in one hand-played session confirmed by an outside tester. If a second run or an outside tester confirms Vice-Tay or playablegames-peppa, or says it ended without a crash, the page would call it playable.",
-      "Work is shared across projects. victory-fork, AnyXboxX, Kelvaroq and ScarlettPort build on VIctory, and fixes move between XCL and the VIctory family within days. AnyXboxX's jump came from taking in a bundle of those fixes at once, which is the kind of gain that can repeat.",
-      "Takedowns are now on the record. On 24 November GitHub published a Take-Two notice against Leonida and applied it to its whole network of 3,007 repositories. The notice argues that requiring the game files, given when the project appeared and what it targets, points to the leaked copy. That argument would fit most projects listed here, though none has been named so far. A notice cannot stop private builds, but it could break up the open work the public projects depend on. On 25 November two more ranked repositories, ztrx and victory-perf, disappeared; no source says why, and victory-perf has since returned. On 27 November the repositories of VIctory-Belobug-AMD and VIctory-7900XTX, and the accounts behind them, also began returning 404; one report says GitHub removed Belobug's for a Terms of Service violation, which this page has not confirmed. Both were single-scene AMD builds at 18 to 19 fps without a session length, none of the leaders was affected, and no frame-rate gain was lost, so the date does not move."
+      "Speed is the long pole. VIctory took 0.5 to 1.8 seconds per world frame on 23 November. Since then several projects report 20 fps or more on their own PCs: Vice-Tay a median of 21.1 over 30 minutes by hand (and 26.7 rendered over a 39-second experimental 4K boat route), AnyXboxX about 24 over 14 minutes, playablegames-peppa 23.5 over 12 minutes standing in a house, Vilocity 25 to 29 over twelve-minute unattended runs on an RTX 5080, and VIctory-Hydra a median of 21.7 at 1080p with lowered detail and no session length. All are self-reported, on different cards. Below them, KLBF Lab shows 16.0 in a 5-minute bench (its 60-minute scripted figures of 27 November are no longer in its README), victory-fork, now on VIctory-NVIDIA's code, about 15 to 17, ScarlettPort 12 to 14, and Kelvaroq and Flamingo about 10. Only Vice-Tay's session reaches 30 minutes in one run. A private build on a stream is said to show 12 to 15, unconfirmed. Playable needs 20 for 30 minutes without a crash.",
+      "Where the time goes is now measured, and it is not mostly the graphics card. rorodev6's build spends 22 to 40 ms of a 113 to 141 ms frame on GPU work and the rest copying the game's memory to and from the card, on one thread. Vice-Tay's README puts its median frame of 47.3 ms at 33.7 ms of CPU-side submission preparation and 12.6 ms of GPU read-back. Getting to 20 fps everywhere means removing most of that copying, which is deeper work than the gains of the first two days.",
+      "The playable bar does not require correct lighting, only 20 frames a second for 30 minutes. A build could skip the ray-traced passes to get there. Stability: KLBF Lab reports a 77-minute hand-played session on an earlier test build that the testers ended themselves, Kelvaroq an outside tester's 36 minutes at about 10 fps, Vice-Tay a 30-minute session at 21.1 fps, playablegames-peppa a separate 55-minute session, and victory-fork a 25-minute session at about 17. Vice-Tay, the one project whose long session also meets the speed bar, says its development is paused until Monday 30 November, which is the target date, so a second run from it is less likely before then. If a second run or an outside tester confirms Vice-Tay or playablegames-peppa, or says it ended without a crash, the page would call it playable.",
+      "Work is shared across projects. victory-fork, AnyXboxX, Kelvaroq, ScarlettPort, Vilocity and VIctory-Hydra build on VIctory or its forks, and fixes move between XCL and the VIctory family within days. AnyXboxX's jump came from taking in a bundle of those fixes at once, which is the kind of gain that can repeat.",
+      "Takedowns are now on the record. On 24 November GitHub published a Take-Two notice against Leonida and applied it to its whole network of 3,007 repositories. The notice argues that requiring the game files, given when the project appeared and what it targets, points to the leaked copy. That argument would fit most projects listed here, though none has been named so far. A notice cannot stop private builds, but it could break up the open work the public projects depend on. On 25 November two more ranked repositories, ztrx and victory-perf, disappeared; no source says why, and victory-perf returned for a time and returns 404 again on 28 November. On 27 November the repositories of VIctory-Belobug-AMD and VIctory-7900XTX, and the accounts behind them, also began returning 404; one report says GitHub removed Belobug's for a Terms of Service violation, which this page has not confirmed. On 28 November Native VIctory for macOS said it is moving its work to a private repository. The two removed builds were single-scene AMD builds at 18 to 19 fps without a session length, none of the leaders was affected, and no frame-rate gain was lost, so the date does not move."
     ],
     "chances": [
       {
         "label": "By Sun 29 Nov",
-        "value": "5 in 10"
+        "value": "4 in 10"
       },
       {
         "label": "By Tue 1 Dec",
@@ -843,17 +940,27 @@
       },
       {
         "label": "20 fps over a 30-minute session",
-        "value": "reported Thu 26 Nov by Vice-Tay (median 21.1 fps, one session, self-reported, ending not stated); AnyXboxX reported about 24 fps over 14 minutes and playablegames-peppa 23.5 fps over 12 minutes plus a separate 55-minute session on Fri 27 Nov"
+        "value": "reported Thu 26 Nov by Vice-Tay (median 21.1 fps, one session, self-reported, ending not stated); AnyXboxX reported about 24 fps over 14 minutes and playablegames-peppa 23.5 fps over 12 minutes plus a separate 55-minute session on Fri 27 Nov; Vilocity reports 25 to 29 fps over twelve-minute unattended runs (README 28 Nov)"
       },
       {
         "label": "Playable",
         "value": "around Mon 30 Nov"
       }
     ],
-    "revised_at": "2026-11-27T13:20:00Z",
-    "revision_note": "Odds for 29 Nov to 4 Dec raised by one in ten; the target stays at Mon 30 Nov. On 27 Nov a second and a third project reported the bar's numbers in separate runs (playablegames-peppa: 23.5 fps and a 55-minute session; KLBF Lab: 60-minute runs at 16.9 to 21.8 fps), so what remains is one hand-played session that holds both. All of it is self-reported, with scripted or standing-still speed runs, so the date does not move. Earlier note: Moved forward from Tue 1 Dec to Mon 30 Nov. This check adds evidence on speed, the gap the earlier move rested on: AnyXboxX's maintainer measured a median of about 12.5 fps in the open world after switching code base, up from about 5 earlier the same day, and Kelvaroq reports about 10 fps over a 36-minute outside session. Both are self-reported on one machine each, and no project shows 20 fps and 30 minutes together, so the move is one day, not more. A private build said to run 12 to 15 fps on a stream is unconfirmed and was not used. Takedown risk is unchanged. The chance by Sun 29 Nov rises from 3 in 10 to 4 in 10."
+    "revised_at": "2026-11-28T19:02:00Z",
+    "revision_note": "Odds for Sun 29 Nov lowered from 5 in 10 to 4 in 10; the target stays at Mon 30 Nov and the later odds are unchanged. This check found no new hand-played session that holds 20 fps for 30 minutes: Vice-Tay, the one project whose long session meets the speed bar, paused development until Mon 30 Nov, KLBF Lab's README dropped its 60-minute scripted figures, and victory-fork replaced its code. New speed reports (Vilocity 25 to 29 fps over twelve minutes, VIctory-Hydra 21.7 median) are self-reported and short or lacking a session length. Earlier note: Odds for 29 Nov to 4 Dec raised by one in ten; the target stays at Mon 30 Nov, because the bar's numbers were reported in separate runs, all self-reported."
   },
   "updates": [
+    {
+      "at": "2026-11-28T19:02:00Z",
+      "title": "Vilocity, VIctory-Hydra and a Mac fork join; Leonida, TuxBox and Holy-Interoperability move up",
+      "points": [
+        "Vilocity, new to this page, reports 25 to 29 fps in the open world over twelve-minute unattended runs on an RTX 5080, VIctory-Hydra a median of 21.7 fps at 1080p with lowered detail on an RTX 3060, and Halfwave, a Mac fork of VIctory, 2.9 to 3.4 fps in the prison cell on an M4 Pro; all are self-reported and all join stage 6.",
+        "victory-fork now carries VIctory-NVIDIA's code and reports about 15 fps with ray tracing on and about 17 fps over a 25-minute session, ScarlettPort reports 12 to 14 fps, and KLBF Lab's README dropped its 60-minute scripted runs and leads with a 5-minute bench at 16.0 fps.",
+        "Leonida Continued's README reports its Direct3D 12 runtime in the open world at 12 to 13 fps on an RTX 4060 Ti, so Leonida moves to stage 6; TuxBox says it renders the opening world scene at well under one frame a second, moving it to stage 6, and Holy-Interoperability says its first screens draw correctly, moving it to stage 5.",
+        "Vice-Tay paused development until Mon 30 Nov, Native VIctory for macOS moved to a private repository and victory-perf returns 404 again. The forecast target stays at Mon 30 Nov with the 29 Nov odds down one in ten. This is the last check: the tracker is now at end of life."
+      ]
+    },
     {
       "at": "2026-11-27T20:12:00Z",
       "title": "VIctory-Belobug-AMD and VIctory-7900XTX are removed from GitHub",
