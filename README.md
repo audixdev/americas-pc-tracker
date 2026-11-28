@@ -1,5 +1,8 @@
 # GTA VI PC Tracker
 
+> [!CAUTION]
+> **End of life, for now.** This tracker is no longer updated. The standings and the forecast are frozen as of the last check on 27 November 2026 and will go out of date. It may return later.
+
 An unofficial status page that follows the open-source projects trying to run the Xbox Series build of GTA VI on a PC.
 
 **Live page:** https://audixdev.github.io/americas-pc-tracker/

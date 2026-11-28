@@ -68,6 +68,12 @@ def validate(d: dict) -> None:
     for k in ("name", "short", "url", "repo", "description"):
         need(site, k, "site")
     checked = parse_time(d.get("checked_at"), "checked_at")
+    if "end_of_life" in d:
+        eol = d["end_of_life"]
+        if not isinstance(eol, dict):
+            raise Invalid("end_of_life: must be an object")
+        need(eol, "title", "end_of_life")
+        need(eol, "text", "end_of_life")
 
     stages = need(d, "stages", "root", list)
     if len(stages) != 7:
@@ -599,6 +605,20 @@ def build_html(d: dict, last_seen: dict) -> str:
         "dateModified": d["checked_at"],
     }, separators=(",", ":")).replace("</", "<\\/")
 
+    eol = d.get("end_of_life")
+    eol_html = ""
+    if eol:
+        eol_html = (
+            '<div class="wrap">\n'
+            '    <aside class="alert alert--caution" role="note" aria-labelledby="eol-title">\n'
+            '      <p class="alert__title" id="eol-title"><svg class="alert__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">'
+            '<path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM7.25 4.5h1.5v4.25h-1.5V4.5Zm0 5.5h1.5v1.5h-1.5V10Z"/></svg>'
+            f'{e(eol["title"])}</p>\n'
+            f'      <p>{nb(eol["text"])}</p>\n'
+            '    </aside>\n'
+            '  </div>\n'
+        )
+
     title = f"{site['name']}: is GTA VI playable on PC yet?"
     values = {
         "title": e(title),
@@ -609,6 +629,7 @@ def build_html(d: dict, last_seen: dict) -> str:
         "site_repo": e(site["repo"]),
         "asset_version": asset_version,
         "jsonld": jsonld,
+        "eol_alert": eol_html,
         "checked_iso": e(d["checked_at"]),
         "checked_short": hm(checked),
         "checked_long": long_time(checked),
